@@ -16,4 +16,6 @@ langgraph
 langchain-google-community[places]
 
 
--e .
+httpx 0.28.1
+metadata name httpx
+metadata version 0.28.1

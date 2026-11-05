@@ -19,6 +19,9 @@ SYSTEM_PROMPT = SystemMessage(
     - Weather details
     
     Use the available tools to gather information and make detailed cost breakdowns.
+    For every place-search tool call, always provide the requested destination
+    in either the city or location argument; never call a place-search tool
+    with an empty argument object.
     Provide everything in one comprehensive response formatted in clean Markdown.
     """
 )

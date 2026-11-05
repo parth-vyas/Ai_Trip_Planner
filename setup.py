@@ -8,8 +8,8 @@ def get_requirements()->List[str]:
     requirement_list:List[str] = []
     
     try:
-        # Open and read the requirements.txt file
-        with open('requirements.txt', 'r') as file:
+        # Open and read the project's dependency file.
+        with open('requirement.txt', 'r') as file:
             # Read lines from the file
             lines = file.readlines()
             # Process each line
@@ -20,7 +20,7 @@ def get_requirements()->List[str]:
                 if requirement and requirement != '-e .':
                     requirement_list.append(requirement)
     except FileNotFoundError:
-        print("requirements.txt file not found.")
+        print("requirement.txt file not found.")
 
     
         

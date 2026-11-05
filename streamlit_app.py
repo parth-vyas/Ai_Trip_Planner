@@ -5,7 +5,7 @@ import datetime
 # from exception.exceptions import TradingBotException
 import sys
 
-BASE_URL = "http://localhost:8000"  # Backend endpoint
+BASE_URL = "http://127.0.0.1:8000"  # Backend endpoint
 
 st.set_page_config(
     page_title="🌍 Travel Planner Agentic Application",
@@ -15,17 +15,16 @@ st.set_page_config(
 )
 
 st.title("🌍 Travel Planner Agentic Application")
-
 # Initialize chat history
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 # Display chat history
-st.header("How can I help you in planning a trip? Let me know where do you want to visit.")
+st.header("How can I help you in planning a trip?")
 
 # Chat input box at bottom
 with st.form(key="query_form", clear_on_submit=True):
-    user_input = st.text_input("User Input", placeholder="e.g. Plan a trip to Goa for 5 days")
+    user_input = st.text_input("", placeholder="e.g. Plan a trip to Goa for 5 days")
     submit_button = st.form_submit_button("Send")
 
 if submit_button and user_input.strip():
@@ -34,7 +33,7 @@ if submit_button and user_input.strip():
         # Show thinking spinner while backend processes
         with st.spinner("Bot is thinking..."):
             payload = {"question": user_input}
-            response = requests.post(f"{BASE_URL}/query", json=payload)
+            response = requests.post(f"{BASE_URL}/query", json=payload, timeout=120)
 
         if response.status_code == 200:
             answer = response.json().get("answer", "No answer returned.")
@@ -55,5 +54,12 @@ if submit_button and user_input.strip():
         else:
             st.error(" Bot failed to respond: " + response.text)
 
-    except Exception as e:
-        raise f"The response failed due to {e}"
+    except requests.ConnectionError:
+        st.error(
+            "The travel-planning backend is not running. "
+            "Start it with `python main.py`, then submit your question again."
+        )
+    except requests.Timeout:
+        st.error("The backend took too long to respond. Please try again.")
+    except requests.RequestException as e:
+        st.error(f"The request to the travel-planning backend failed: {e}")

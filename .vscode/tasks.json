@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Repair Pydantic environment",
+			"type": "shell",
+			"command": ".\\env\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"pip",
+				"install",
+				"--force-reinstall",
+				"--no-cache-dir",
+				"pydantic==2.13.4",
+				"pydantic-core==2.46.4"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
