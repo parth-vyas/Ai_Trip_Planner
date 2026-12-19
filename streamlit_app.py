@@ -5,7 +5,7 @@ import datetime
 # from exception.exceptions import TradingBotException
 import sys
 
-BASE_URL = "http://127.0.0.1:8000"  # Backend endpoint
+BASE_URL = st.secrets["https://ai-trip-planner-347o.onrender.com"].rstrip("/")  # Backend endpoint
 
 st.set_page_config(
     page_title="🌍 Travel Planner Agentic Application",
