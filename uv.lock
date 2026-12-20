@@ -23,7 +23,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "langchain" },
-    { name = "langchain-google-community" },
+    { name = "langchain-google-community", extra = ["places"] },
     { name = "langchain-groq" },
     { name = "langchain-openai" },
     { name = "langchain-tavily" },
@@ -38,7 +38,7 @@ dependencies = [
 requires-dist = [
     { name = "fastapi", specifier = ">=0.168.3" },
     { name = "langchain", specifier = ">=1.7.0" },
-    { name = "langchain-google-community", specifier = ">=5.2.0" },
+    { name = "langchain-google-community", extras = ["places"], specifier = ">=5.2.0" },
     { name = "langchain-groq", specifier = ">=1.2.1" },
     { name = "langchain-openai", specifier = ">=1.8.11" },
     { name = "langchain-tavily", specifier = ">=0.2.18" },
@@ -728,6 +728,15 @@ wheels = [
 ]
 
 [[package]]
+name = "googlemaps"
+version = "4.10.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/fe/26/bca4d737a9acea25e94c19940a780bbf0be64a691f7caf3a68467d3a5838/googlemaps-4.10.0.tar.gz", hash = "sha256:3055fcbb1aa262a9159b589b5e6af762b10e80634ae11c59495bd44867e47d88", size = 33056, upload-time = "2023-01-26T16:45:02.501Z" }
+
+[[package]]
 name = "groq"
 version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1101,6 +1110,11 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c7/39/7fab230bb27e38b7d924b673858db2d072bdd637b869dd716f509d16a757/langchain_google_community-5.2.0.tar.gz", hash = "sha256:769f00d2e594b5a3e1828550e4c105d0541314c29835b44c088c02894876f056", size = 990564, upload-time = "2026-12-15T15:58:27.625Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/39/82/4b83474850f5bfbd51afdbdbd0c253414acae08d3d93283bc2b2557d803e/langchain_google_community-5.2.0-py3-none-any.whl", hash = "sha256:b3297ef4ecc2dd62d5992a0b2b523f31f9acda5361dd5cf3ae87c91e3273e29d", size = 169207, upload-time = "2026-12-15T15:58:26.541Z" },
+]
+
+[package.optional-dependencies]
+places = [
+    { name = "googlemaps" },
 ]
 
 [[package]]
