@@ -1,11 +1,13 @@
 import streamlit as st
 import requests
 import datetime
+import os
 
 # from exception.exceptions import TradingBotException
 import sys
 
-BASE_URL = st.secrets["https://ai-trip-planner-347o.onrender.com"].rstrip("/")  # Backend endpoint
+BASE_URL = (os.getenv("BACKEND_URL", "https://ai-trip-planner-347o.onrender.com")
+).rstrip("/")  # Backend endpoint
 
 st.set_page_config(
     page_title="🌍 Travel Planner Agentic Application",
